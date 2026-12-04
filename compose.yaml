@@ -1,4 +1,4 @@
-name: zhorik
+name: vcdeploy
 services:
   db:
     image: postgres:16-alpine
@@ -13,7 +13,7 @@ services:
       retries: 20
   web:
     build: .
-    image: zhorik-django:lab
+    image: vcdeploy-django:lab
     ports: ["127.0.0.1:8000:8000"]
     environment:
       DB_HOST: db

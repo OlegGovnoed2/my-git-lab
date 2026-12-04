@@ -1,8 +1,8 @@
-name: zhorik-ci
+name: vcdeploy-ci
 services:
   jenkins:
     build: .
-    container_name: zhorik-jenkins
+    container_name: vcdeploy-jenkins
     user: root
     environment:
       JAVA_OPTS: -Djenkins.install.runSetupWizard=false
