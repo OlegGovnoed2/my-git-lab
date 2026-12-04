@@ -15,6 +15,9 @@ pipeline {
       steps { dir('app') { sh 'docker compose up -d && docker compose ps' } }
     }
   }
-  post { success { echo 'Deployment was successful!' } failure { echo 'Deployment failed.' } }
+  post {
+    success { echo 'Deployment was successful!' }
+    failure { echo 'Deployment failed.' }
+  }
 }
 
