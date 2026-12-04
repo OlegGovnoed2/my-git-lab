@@ -1,0 +1,24 @@
+name: zhorik
+services:
+  db:
+    image: postgres:16-alpine
+    environment:
+      POSTGRES_DB: labdb
+      POSTGRES_USER: labuser
+      POSTGRES_PASSWORD: local-lab-password
+    volumes: ["pg_data:/var/lib/postgresql/data"]
+    healthcheck:
+      test: ["CMD-SHELL","pg_isready -U labuser -d labdb"]
+      interval: 3s
+      retries: 20
+  web:
+    build: .
+    image: zhorik-django:lab
+    ports: ["127.0.0.1:8000:8000"]
+    environment:
+      DB_HOST: db
+      POSTGRES_PASSWORD: local-lab-password
+    depends_on:
+      db: {condition: service_healthy}
+volumes:
+  pg_data:
