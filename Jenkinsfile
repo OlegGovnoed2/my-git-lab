@@ -3,7 +3,12 @@ pipeline {
   options { timestamps() }
   stages {
     stage('Clone Repository') {
-      steps { deleteDir(); sh 'git -c safe.directory=/training/source clone /training/source app' }
+      steps {
+        deleteDir()
+        dir('app') {
+          git branch: 'django-deploy', url: 'https://github.com/OlegGovnoed2/my-git-lab.git'
+        }
+      }
     }
     stage('Build Docker Image') {
       steps { dir('app') { sh 'docker compose build' } }
