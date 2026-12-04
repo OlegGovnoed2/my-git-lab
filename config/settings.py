@@ -14,3 +14,4 @@ STATIC_URL = '/static/'
 STATIC_ROOT = BASE_DIR / 'staticfiles'
 REST_FRAMEWORK = {'DEFAULT_SCHEMA_CLASS':'drf_spectacular.openapi.AutoSchema','DEFAULT_AUTHENTICATION_CLASSES':[], 'DEFAULT_PERMISSION_CLASSES':['rest_framework.permissions.AllowAny']}
 SPECTACULAR_SETTINGS = {'TITLE':'Каталог учебного оборудования','DESCRIPTION':'Совместимые версии v1 и v2. В v2 добавлена категория.','VERSION':'2.0.0','SERVE_INCLUDE_SCHEMA':False,'SWAGGER_UI_DIST':'SIDECAR','SWAGGER_UI_FAVICON_HREF':'SIDECAR','REDOC_DIST':'SIDECAR'}
+REST_FRAMEWORK['UNAUTHENTICATED_USER'] = None
